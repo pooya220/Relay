@@ -1,0 +1,43 @@
+name: Build Maxa Service Studio 2.2 for Windows
+
+on:
+  push:
+    branches:
+      - maxa-service-studio-2.2-download
+    paths:
+      - downloads/Maxa_Service_Studio_2.2_AutoUpdate_Windows_Source.zip
+      - .github/workflows/build-service-studio-windows.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract source package
+        shell: pwsh
+        run: Expand-Archive -LiteralPath "downloads\Maxa_Service_Studio_2.2_AutoUpdate_Windows_Source.zip" -DestinationPath "build-src" -Force
+      - name: Install Python dependencies and PyInstaller
+        run: python -m pip install -r "build-src\Maxa-Service-Studio\requirements.txt" pyinstaller
+      - name: Build Windows executable
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --collect-submodules serial.tools --name Maxa_Service_Studio "build-src\Maxa-Service-Studio\app.py"
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Maxa-Service-Studio-2.2-Windows
+          path: dist\Maxa_Service_Studio.exe
+          retention-days: 30
+      - name: Publish direct-download EXE in this branch
+        shell: pwsh
+        run: |
+          Copy-Item "dist\Maxa_Service_Studio.exe" "downloads\Maxa_Service_Studio_2.2.exe"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "downloads\Maxa_Service_Studio_2.2.exe"
+          git commit -m "Add Maxa Service Studio 2.2 Windows executable"
+          git push origin HEAD:maxa-service-studio-2.2-download
