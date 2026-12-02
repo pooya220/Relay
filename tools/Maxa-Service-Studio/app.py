@@ -19,14 +19,14 @@ except ImportError:
     serial = None
     list_ports = None
 
-BG = '#0C1424'; PANEL = '#152238'; FIELD = '#1E304C'; FG = '#EEF4FF'
-MUTED = '#9FB0CA'; ACCENT = '#31B6AD'; BLUE = '#4F86F7'; WARNING = '#FFCC77'
+BG = '#efeff2'; PANEL = '#ffffff'; FIELD = '#f6f9fc'; FG = '#0d223d'
+MUTED = '#74869a'; ACCENT = '#41b6e6'; BLUE = '#0d223d'; WARNING = '#a87538'
 
 class Studio(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title('MAXA  |  Relay Service Studio 2.1  —  BENCH')
-        self.geometry('1080x740'); self.minsize(910, 630); self.configure(bg=BG)
+        self.title('MAXA  |  Relay Service Studio 2.2  —  BENCH')
+        self.geometry('1160x790'); self.minsize(940, 670); self.configure(bg=BG)
         self.cli = tk.StringVar(value=programmer_cli())
         self.mode = tk.StringVar(value='ST-LINK / SWD')
         self.port = tk.StringVar(value='COM3'); self.baud = tk.StringVar(value='115200')
@@ -43,7 +43,7 @@ class Studio(tk.Tk):
         return tk.Entry(parent,textvariable=var,width=width,font=('Consolas',11),fg=FG,bg=FIELD,insertbackground=FG,relief='flat',bd=8)
 
     def _button(self,parent,text,func,color=BLUE):
-        return tk.Button(parent,text=text,command=func,bg=color,fg='#FFFFFF',activebackground=ACCENT,activeforeground='#0C1424',bd=0,padx=18,pady=10,font=('Segoe UI',10,'bold'),cursor='hand2')
+        return tk.Button(parent,text=text,command=func,bg=color,fg=(FG if color == PANEL else '#FFFFFF'),activebackground=ACCENT,activeforeground='#0d223d',bd=0,padx=18,pady=10,font=('Segoe UI',10,'bold'),cursor='hand2')
 
     def _row(self, parent, *widgets):
         f=tk.Frame(parent,bg=PANEL);f.pack(fill='x',pady=7)
@@ -51,26 +51,30 @@ class Studio(tk.Tk):
         return f
 
     def _card(self,parent,title,sub=''):
-        f=tk.Frame(parent,bg=PANEL,padx=22,pady=20);f.pack(fill='x',pady=(0,15))
+        f=tk.Frame(parent,bg=PANEL,padx=22,pady=20,highlightbackground='#dfe6ef',highlightthickness=1);f.pack(fill='x',pady=(0,15))
         self._label(f,title,15,FG,'bold').pack(anchor='w',pady=(0,4))
         if sub:self._label(f,sub,10,MUTED).pack(anchor='w',pady=(0,14))
         return f
 
     def _build(self):
-        hdr=tk.Frame(self,bg=BG,padx=28,pady=20);hdr.pack(fill='x')
-        self._label(hdr,'MAXA   /   SERVICE STUDIO',21,FG,'bold').pack(side='left')
-        self._label(hdr,'v2.1  •  EXPERIMENTAL BENCH  •  No automatic writes',10,ACCENT).pack(side='right')
+        hdr=tk.Frame(self,bg='#ffffff',padx=28,pady=18);hdr.pack(fill='x')
+        tk.Label(hdr,text='MAXA',font=('Segoe UI',25,'bold'),fg='#0d223d',bg='#ffffff').pack(side='left')
+        tk.Label(hdr,text=' / RELAY SERVICE STUDIO',font=('Segoe UI',13,'bold'),fg='#5a798d',bg='#ffffff').pack(side='left',padx=9)
+        tk.Label(hdr,text='v2.2  •  LOCAL BENCH  •  NO AUTOMATIC WRITES',font=('Consolas',10),fg='#188db6',bg='#ffffff').pack(side='right')
+        hero=tk.Frame(self,bg='#0d223d',padx=28,pady=16);hero.pack(fill='x',padx=22,pady=(14,12))
+        tk.Label(hero,text='MAXA  /  DEVICE SERVICE CENTER',font=('Segoe UI',14,'bold'),fg='#ffffff',bg='#0d223d').pack(side='left')
+        tk.Label(hero,text='RELAY 1: UNKNOWN   •   RELAY 2: UNKNOWN   •   STM32F103 + W5500',font=('Consolas',10),fg='#80d7f0',bg='#0d223d').pack(side='right')
         self.tabs=ttk.Notebook(self);s=ttk.Style(self);s.theme_use('clam')
         s.configure('TNotebook',background=BG,borderwidth=0)
-        s.configure('TNotebook.Tab',background=PANEL,foreground=MUTED,padding=(24,12),font=('Segoe UI',10,'bold'))
-        s.map('TNotebook.Tab',background=[('selected',BLUE)],foreground=[('selected','#FFFFFF')])
+        s.configure('TNotebook.Tab',background='#e4edf4',foreground='#546c80',padding=(24,12),font=('Segoe UI',10,'bold'))
+        s.map('TNotebook.Tab',background=[('selected','#0d223d')],foreground=[('selected','#FFFFFF')])
         self.tabs.pack(fill='both',expand=True,padx=22)
         self._tab_programmer();self._tab_serial();self._tab_firmware();self._tab_network()
         log_box=tk.Frame(self,bg=BG,padx=22,pady=13);log_box.pack(fill='both',expand=False)
         top=tk.Frame(log_box,bg=BG);top.pack(fill='x')
-        self._label(top,'LIVE ACTIVITY / AUDIT LOG',10,MUTED,'bold').pack(side='left')
+        self._label(top,'LIVE ACTIVITY  /  REPORT & AUDIT LOG',10,FG,'bold').pack(side='left')
         self._button(top,'Export log',self._export,PANEL).pack(side='right')
-        self.log=tk.Text(log_box,height=9,bg='#09111F',fg='#B9D1DD',insertbackground=FG,relief='flat',font=('Consolas',10),state='disabled',wrap='word')
+        self.log=tk.Text(log_box,height=8,bg='#0d223d',fg='#c7eaf7',insertbackground=FG,relief='flat',font=('Consolas',10),state='disabled',wrap='word')
         self.log.pack(fill='both',expand=True,pady=(8,0));self._note('Studio ready. Hardware operations require explicit confirmation.')
 
     def _tab(self,name):
@@ -83,9 +87,9 @@ class Studio(tk.Tk):
         return body
 
     def _tab_programmer(self):
-        p=self._tab('ST-LINK / UART BOOT')
+        p=self._tab('ST-LINK / UART  •  DEVICE')
         c=self._card(p,'Connection setup','STM32CubeProgrammer CLI is required. SWD: ST-Link connected; UART ROM bootloader: BOOT0=1 + reset.')
-        self._label(c,'STM32_Programmer_CLI.exe',10,MUTED).pack(anchor='w')
+        self._label(c,'STM32_Programmer_CLI.exe  •  required for programming',10,MUTED).pack(anchor='w')
         f=tk.Frame(c,bg=PANEL);f.pack(fill='x',pady=7)
         self._entry(f,self.cli,75).pack(side='left',fill='x',expand=True,padx=(0,10));self._button(f,'Browse',self._browse_cli).pack(side='left')
         f=tk.Frame(c,bg=PANEL);f.pack(fill='x',pady=7)
@@ -109,7 +113,7 @@ class Studio(tk.Tk):
         self._button(c,'PROGRAM + VERIFY (manual)',self._program,'#AF594D').pack(anchor='w',side='left')
 
     def _tab_serial(self):
-        p=self._tab('UART CONSOLE')
+        p=self._tab('UART  •  TERMINAL')
         c=self._card(p,'Serial terminal','Use the firmware debug UART, not the ROM bootloader session. Install pyserial via setup.bat.')
         self._label(c,'UART is a basic serial console; it does not invent an application upload protocol.',10,MUTED).pack(anchor='w')
         f=tk.Frame(c,bg=PANEL);f.pack(fill='x',pady=12)
@@ -119,7 +123,7 @@ class Studio(tk.Tk):
         self._button(c,'Send line (CRLF)',self._send_serial).pack(anchor='w')
 
     def _tab_firmware(self):
-        p=self._tab('FIRMWARE LAB')
+        p=self._tab('FIRMWARE  •  LAB')
         c=self._card(p,'Offline image analysis','Inspect .bin vector table, checksum, and size; inspect .mxa header / CRC without modifying devices.')
         self._button(c,'Inspect selected .bin or .mxa',self._inspect,ACCENT).pack(anchor='w')
         c=self._card(p,'OTA packer workflow','The experimental OTA source already includes ota/tools/pack.py. No HTTP OTA endpoint is present in the production firmware.')
@@ -128,7 +132,7 @@ class Studio(tk.Tk):
         self._button(c,'Choose firmware for analysis',self._choose_firmware).pack(anchor='w')
 
     def _tab_network(self):
-        p=self._tab('NETWORK CHECK')
+        p=self._tab('NETWORK  •  DIAGNOSTICS')
         c=self._card(p,'Read-only network diagnostics','HTTP GET only. Relay commands are deliberately not issued by this diagnostic tool.')
         self._label(c,'Controller IP (local trusted network)',10,MUTED).pack(anchor='w')
         self._entry(c,self.host,40).pack(anchor='w',pady=8)
