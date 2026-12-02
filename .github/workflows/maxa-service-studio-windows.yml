@@ -7,6 +7,8 @@ on:
     paths:
       - tools/Maxa-Service-Studio/**
       - .github/workflows/maxa-service-studio-windows.yml
+permissions:
+  contents: write
 jobs:
   test-and-build:
     runs-on: windows-latest
@@ -29,3 +31,17 @@ jobs:
           name: Maxa-Service-Studio-Windows-exe
           path: tools/Maxa-Service-Studio/dist/Maxa_Service_Studio.exe
           if-no-files-found: error
+      - name: Publish portable EXE as prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "maxa-service-studio-v2.2-beta"
+          $repo = $env:GITHUB_REPOSITORY
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --target $env:GITHUB_SHA --title "MAXA Service Studio v2.2 (Bench Beta)" --notes "Windows GUI matching the MAXA Relay panel. Experimental, not tested on real hardware. Install STM32CubeProgrammer separately. Protect live devices and make verified backups before flashing." --prerelease --repo $repo
+            if ($LASTEXITCODE -ne 0) { throw "GitHub release creation failed" }
+          }
+          gh release upload $tag "dist/Maxa_Service_Studio.exe" --clobber --repo $repo
+          if ($LASTEXITCODE -ne 0) { throw "GitHub release upload failed" }
