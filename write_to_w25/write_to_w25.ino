@@ -461,6 +461,10 @@ void renderPagedLogsPage(Print &client) {
   var allLoaded = false;
   var busy = false;
   var cyclesDirty = true;
+  var cycleReady = false;
+  var cycleLoading = false;
+  var cycleLoadToken = 0;
+  var cycleIndex = Object.create(null);
 
   var rows = document.getElementById('rows');
   var status = document.getElementById('status');
@@ -497,7 +501,8 @@ void renderPagedLogsPage(Print &client) {
     loading: '\u062f\u0631 \u062d\u0627\u0644 \u062f\u0631\u06cc\u0627\u0641\u062a...',
     searching: '\u062f\u0631 \u062d\u0627\u0644 \u062c\u0633\u062a\u200c\u0648\u062c\u0648 \u062f\u0631 \u06a9\u0644 \u0644\u0627\u06af\u200c\u0647\u0627: ',
     error: '\u062e\u0637\u0627 \u062f\u0631 \u062f\u0631\u06cc\u0627\u0641\u062a \u0644\u0627\u06af\u200c\u0647\u0627.',
-    changed: '\u0644\u0627\u06af\u200c\u0647\u0627 \u062a\u063a\u06cc\u06cc\u0631 \u06a9\u0631\u062f\u0646\u062f\u061b \u0641\u0647\u0631\u0633\u062a \u0628\u0647\u200c\u0631\u0648\u0632 \u0634\u062f.'
+    changed: '\u0644\u0627\u06af\u200c\u0647\u0627 \u062a\u063a\u06cc\u06cc\u0631 \u06a9\u0631\u062f\u0646\u062f\u061b \u0641\u0647\u0631\u0633\u062a \u0628\u0647\u200c\u0631\u0648\u0632 \u0634\u062f.',
+    cycleLoading: ' | \u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633\u06cc \u062f\u0648\u0631\u0647\u200c\u0647\u0627...'
   };
 
   function fa(value) {
@@ -545,9 +550,8 @@ void renderPagedLogsPage(Print &client) {
     return record._display;
   }
 
-  function buildCycles(data, complete) {
-    if (!cyclesDirty) return;
-    cyclesDirty = false;
+  function indexCycles(data) {
+    cycleIndex = Object.create(null);
     data.forEach(function(record) {
       record.cycleFlag = '';
       record.cycleId = 0;
@@ -555,7 +559,6 @@ void renderPagedLogsPage(Print &client) {
 
     var ordered = data.slice().sort(function(a, b) { return Number(a.id) - Number(b.id); });
     var open = {1: null, 2: null};
-    var hasOlderRecords = !complete && pageOffset + data.length < snapshot;
 
     ordered.forEach(function(record) {
       var relay = Number(record.relay);
@@ -574,14 +577,33 @@ void renderPagedLogsPage(Print &client) {
         record.cycleId = pairId;
         open[relay] = null;
       } else {
-        record.cycleFlag = hasOlderRecords ? 'older' : 'missing';
+        record.cycleFlag = 'missing';
       }
     });
 
     [1, 2].forEach(function(relay) {
       if (!open[relay]) return;
-      open[relay].cycleFlag = complete || pageOffset === 0 ? 'open' : 'boundary';
+      open[relay].cycleFlag = 'open';
       open[relay].cycleId = Number(open[relay].id);
+    });
+
+    data.forEach(function(record) {
+      cycleIndex[String(record.id)] = {
+        flag: record.cycleFlag,
+        id: record.cycleId
+      };
+    });
+    cycleReady = true;
+  }
+
+  function buildCycles(data, complete) {
+    if (!cyclesDirty) return;
+    cyclesDirty = false;
+    if (!cycleReady && complete) indexCycles(data);
+    data.forEach(function(record) {
+      var cycle = cycleReady ? cycleIndex[String(record.id)] : null;
+      record.cycleFlag = cycle ? cycle.flag : '';
+      record.cycleId = cycle ? cycle.id : 0;
     });
   }
 
@@ -692,9 +714,10 @@ void renderPagedLogsPage(Print &client) {
     pageSizeSelect.disabled = busy;
     previousButton.disabled = busy || !totalPages || pageIndex <= 0;
     nextButton.disabled = busy || !totalPages || pageIndex >= totalPages - 1;
-    searchButton.disabled = busy || snapshot === null || !snapshot || allLoaded;
+    searchButton.disabled = busy || snapshot === null || !snapshot || allLoaded || cycleLoading;
     refreshButton.disabled = busy;
     document.getElementById('clearFilters').disabled = busy;
+    if (cycleLoading) status.textContent += labels.cycleLoading;
   }
 
   async function requestLogs(offset, limit) {
@@ -714,8 +737,52 @@ void renderPagedLogsPage(Print &client) {
     return data.items || [];
   }
 
+  async function loadCycleContext(token) {
+    if (cycleReady) return;
+    var target = Number(snapshot || 0);
+    var gathered = [];
+    var offset = 0;
+    cycleLoading = true;
+    render();
+
+    try {
+      while (offset < target) {
+        if (token !== cycleLoadToken) return;
+        var chunk = await requestLogs(offset, Math.min(100, target - offset));
+        if (token !== cycleLoadToken) return;
+        if (chunk === null) {
+          if (!busy && token === cycleLoadToken) await refresh();
+          return;
+        }
+        if (!chunk.length) throw new Error('No log progress');
+        gathered = gathered.concat(chunk);
+        offset += chunk.length;
+        if (offset < target) await new Promise(function(resolve) { setTimeout(resolve, 20); });
+      }
+
+      if (token !== cycleLoadToken) return;
+      indexCycles(gathered);
+      cyclesDirty = true;
+      render();
+    } catch (error) {
+      if (token === cycleLoadToken) {
+        cycleReady = false;
+        cyclesDirty = true;
+      }
+    } finally {
+      if (token === cycleLoadToken) {
+        cycleLoading = false;
+        render();
+      }
+    }
+  }
+
   async function refresh() {
     if (busy) return;
+    cycleLoadToken++;
+    cycleLoading = false;
+    cycleReady = false;
+    cycleIndex = Object.create(null);
     busy = true;
     pageIndex = 0;
     pageOffset = 0;
@@ -737,6 +804,7 @@ void renderPagedLogsPage(Print &client) {
     }
     busy = false;
     render();
+    loadCycleContext(cycleLoadToken);
   }
 
   async function loadPage(index) {
@@ -816,6 +884,7 @@ void renderPagedLogsPage(Print &client) {
       allLoaded = true;
       pageIndex = 0;
       pageOffset = 0;
+      if (!cycleReady) indexCycles(allItems);
       cyclesDirty = true;
     } catch (error) {
       busy = false;
@@ -1000,3 +1069,4 @@ void loop(){
     Serial1.println("W25 WRITER RUNNING");
   }
 }
+
