@@ -443,12 +443,426 @@ void renderRTCPage(Print &client) {
 
 void renderPagedLogsPage(Print &client) {
   client.print(F("<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>&#1604;&#1575;&#1711; &#1585;&#1604;&#1607;&#8204;&#1607;&#1575;</title>"));
-  client.print(F("<style>body{margin:0;padding:12px;background:#efeff2;font-family:'Ravi',Tahoma,sans-serif}.card{max-width:1000px;margin:12px auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 0 15px #0001}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.deleteWrap{text-align:center}.title{font-size:20px;font-weight:bold;color:#08233d}.back,.action{padding:8px 12px;border:1px solid #08233d;border-radius:8px;color:#08233d;text-decoration:none;display:inline-block;background:#fff;cursor:pointer}.action.primary{background:#08233d;color:#fff}.action:disabled{opacity:.5;cursor:default}.count{margin-top:6px;white-space:nowrap}.note{color:#777;font-size:12px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.status{min-height:20px;margin:8px 0;color:#555;font-size:13px}.tableWrap{overflow-x:auto}table{width:100%;min-width:960px;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:center}th{background:#f7f8fa}.filters th{padding:4px}.filters input,.filters select{width:100%;box-sizing:border-box;padding:7px;border:1px solid #ddd;border-radius:7px;font-family:inherit}.source{white-space:nowrap;font-size:12px}.guid{direction:ltr;white-space:nowrap;font-family:monospace;font-size:12px}.utc{direction:ltr;white-space:nowrap;font-family:'Ravi',Tahoma,sans-serif;font-size:12px}.solar{white-space:nowrap;font-size:12px}.on{color:green;font-weight:bold}.off{color:red;font-weight:bold}.cycleTag{display:inline-block;margin-top:3px;padding:2px 5px;border-radius:5px;font-size:10px;font-weight:normal}.cycleTag.start{background:#e9f7ef;color:#116329}.cycleTag.end{background:#fff0f0;color:#9a2424}.cycleTag.open{background:#fff6d9;color:#755400}.cycleTag.missing{background:#f0f0f0;color:#666}.relay1{background:#fffaf4}.relay2{background:#f5f9ff}.empty{text-align:center;color:#777;padding:20px}button,input,select{font-family:inherit}.pageSize{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px auto}.pageSize label{display:flex;align-items:center;gap:8px}.pageSize select{min-width:100px;padding:8px;border:1px solid #ddd;border-radius:8px;background:#fff}@media(max-width:600px){.card{margin:4px;padding:12px}.top{align-items:center}.title{font-size:17px}}</style></head><body>"));
+  client.print(F("<style>body{margin:0;padding:12px;background:#efeff2;font-family:'Ravi',Tahoma,sans-serif}.card{max-width:1000px;margin:12px auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 0 15px #0001}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.deleteWrap{text-align:center}.title{font-size:20px;font-weight:bold;color:#08233d}.back,.action{padding:8px 12px;border:1px solid #08233d;border-radius:8px;color:#08233d;text-decoration:none;display:inline-block;background:#fff;cursor:pointer}.action.primary{background:#08233d;color:#fff}.action:disabled{opacity:.5;cursor:default}.count{margin-top:6px;white-space:nowrap}.note{color:#777;font-size:12px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.status{min-height:20px;margin:8px 0;color:#555;font-size:13px}.tableWrap{overflow-x:auto}table{width:100%;min-width:960px;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:center}th{background:#f7f8fa}.filters th{padding:4px}.filters input,.filters select{width:100%;box-sizing:border-box;padding:7px;border:1px solid #ddd;border-radius:7px;font-family:inherit}.source{white-space:nowrap;font-size:12px}.guid{direction:ltr;white-space:nowrap;font-family:monospace;font-size:12px}.utc{direction:ltr;white-space:nowrap;font-family:'Ravi',Tahoma,sans-serif;font-size:12px}.solar{white-space:nowrap;font-size:12px}.on{color:green;font-weight:bold}.off{color:red;font-weight:bold}.cycleTag{display:inline-block;margin-top:3px;padding:2px 5px;border-radius:5px;font-size:10px;font-weight:normal}.cycleTag.start{background:#e9f7ef;color:#116329}.cycleTag.end{background:#fff0f0;color:#9a2424}.cycleTag.open{background:#fff6d9;color:#755400}.cycleTag.missing{background:#f0f0f0;color:#666}.relay1{background:#fffaf4}.relay2{background:#f5f9ff}.empty{text-align:center;color:#777;padding:20px}button,input,select{font-family:inherit}.pageSize{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px auto}.pageSize label{display:flex;align-items:center;gap:8px}.pageSize select{min-width:100px;padding:8px;border:1px solid #ddd;border-radius:8px;background:#fff}.pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px auto}.pagination .pageInfo{min-width:105px;text-align:center}.pagination button{min-width:70px}@media(max-width:600px){.card{margin:4px;padding:12px}.top{align-items:center}.title{font-size:17px}}</style></head><body>"));
   client.print(F("<main class='card'><div class='top'><a class='back' href='/'>&#1576;&#1575;&#1586;&#1711;&#1588;&#1578;</a><div class='title'>&#1604;&#1575;&#1711; &#1585;&#1604;&#1607;&#8204;&#1607;&#1575;</div><div class='deleteWrap'><a class='back' href='/clearlogs' onclick=\"return confirm('&#1581;&#1584;&#1601; &#1607;&#1605;&#1607; &#1604;&#1575;&#1711;&#8204;&#1607;&#1575;&#1567;')\">&#1581;&#1584;&#1601;</a><div class='note count' id='count'>&#1578;&#1593;&#1583;&#1575;&#1583; &#1604;&#1575;&#1711;: ---</div></div></div>"));
   client.print(F("<div class='note'>&#1588;&#1585;&#1608;&#1593; &#1576;&#1607; &#1705;&#1575;&#1585; - UTC: <span class='utc' id='startUtc'>?</span><br>&#1588;&#1605;&#1587;&#1740;: <span class='solar' id='startSolar'>?</span></div>"));
   client.print(F("<div class='toolbar'><button class='action primary' id='searchAll' type='button'>&#1580;&#1587;&#1578;&#8204;&#1608;&#1580;&#1608; &#1583;&#1585; &#1705;&#1604; &#1604;&#1575;&#1711;&#8204;&#1607;&#1575;</button><button class='action' id='refresh' type='button'>&#1576;&#1607;&#8204;&#1585;&#1608;&#1586;&#1585;&#1587;&#1575;&#1606;&#1740;</button><button class='action' id='clearFilters' type='button'>&#1662;&#1575;&#1705; &#1705;&#1585;&#1583;&#1606; &#1601;&#1740;&#1604;&#1578;&#1585;&#1607;&#1575;</button></div><div class='status' id='status' role='status'>&#1583;&#1585; &#1581;&#1575;&#1604; &#1583;&#1585;&#1740;&#1575;&#1601;&#1578; &#1604;&#1575;&#1711;&#8204;&#1607;&#1575;...</div>"));
-  client.print(F("<div class='tableWrap'><table><thead><tr><th>&#1585;&#1604;&#1607;</th><th>&#1608;&#1590;&#1593;&#1740;&#1578;</th><th>&#1605;&#1606;&#1576;&#1593;</th><th>GUID</th><th>UTC</th><th>&#1588;&#1605;&#1587;&#1740;</th></tr><tr class='filters'><th><select id='filterRelay'><option value=''>&#1607;&#1605;&#1607;</option><option value='1'>1</option><option value='2'>2</option></select></th><th><select id='filterState'><option value=''>&#1607;&#1605;&#1607;</option><option value='1'>&#1585;&#1608;&#1588;&#1606;</option><option value='0'>&#1582;&#1575;&#1605;&#1608;&#1588;</option></select></th><th><input id='filterSource' type='search' placeholder='&#1580;&#1587;&#1578;&#1580;&#1608;&#1740; &#1605;&#1606;&#1576;&#1593; / IP'></th><th><input id='filterGuid' type='search' dir='ltr' placeholder='GUID'></th><th><input id='filterUtc' type='search' dir='ltr' placeholder='YYYY-MM-DD'></th><th><input id='filterSolar' type='search' placeholder='&#1578;&#1575;&#1585;&#1740;&#1582; &#1588;&#1605;&#1587;&#1740;'></th></tr></thead><tbody id='rows'></tbody></table></div><div class='pageSize'><label for='pageSize'>&#1578;&#1593;&#1583;&#1575;&#1583; &#1604;&#1575;&#1711; <select id='pageSize' aria-label='&#1578;&#1593;&#1583;&#1575;&#1583; &#1604;&#1575;&#1711;'><option value='20' selected>20</option><option value='100'>100</option><option value='500'>500</option><option value='1000'>1000</option><option value='2000'>2000</option></select></label></div></main>"));
-  client.print(F("<script>(function(){var PAGE_SIZE=20,items=[],snapshot=null,generation=null,busy=false,cyclesDirty=true;var rows=document.getElementById('rows'),status=document.getElementById('status'),searchButton=document.getElementById('searchAll'),refreshButton=document.getElementById('refresh'),countLabel=document.getElementById('count'),pageSizeSelect=document.getElementById('pageSize');var labels={on:'\\u0631\\u0648\\u0634\\u0646',off:'\\u062e\\u0627\\u0645\\u0648\\u0634',remote:'\\u062f\\u06a9\\u0645\\u0647 \\u0631\\u06cc\\u0645\\u0648\\u062a',web:'\\u0645\\u0646\\u0648\\u06cc \\u0648\\u0628',startup:'\\u0631\\u0648\\u0634\\u0646 \\u0634\\u062f\\u0646',physical:'\\u0645\\u0646\\u0648\\u06cc \\u0641\\u06cc\\u0632\\u06cc\\u06a9\\u06cc',unknown:'\\u0646\\u0627\\u0645\\u0634\\u062e\\u0635',start:'\\u0634\\u0631\\u0648\\u0639',end:'\\u067e\\u0627\\u06cc\\u0627\\u0646',period:'\\u062f\\u0648\\u0631\\u0647',stillActive:'\\u0641\\u0639\\u0627\\u0644 \\u0645\\u0627\\u0646\\u062f\\u0647',noOff:'\\u063a\\u06cc\\u0631\\u0641\\u0639\\u0627\\u0644\\u200c\\u0633\\u0627\\u0632\\u06cc \\u062b\\u0628\\u062a \\u0646\\u0634\\u062f\\u0647',olderStart:'\\u0634\\u0631\\u0648\\u0639 \\u062f\\u0631 \\u0644\\u0627\\u06af\\u200c\\u0647\\u0627\\u06cc \\u0642\\u062f\\u06cc\\u0645\\u200c\\u062a\\u0631',missingStart:'\\u0634\\u0631\\u0648\\u0639 \\u062b\\u0628\\u062a \\u0646\\u0634\\u062f\\u0647',loaded:'\\u062f\\u0631\\u06cc\\u0627\\u0641\\u062a \\u0634\\u062f\\u0647: ',results:'\\u0646\\u062a\\u0627\\u06cc\\u062c \\u0645\\u0637\\u0627\\u0628\\u0642: ',of:' \\u0627\\u0632 ',older:' \\u0631\\u06a9\\u0648\\u0631\\u062f \\u062f\\u06cc\\u06af\\u0631 \\u0628\\u0627\\u0642\\u06cc \\u0645\\u0627\\u0646\\u062f\\u0647. \\u0628\\u0631\\u0627\\u06cc \\u062c\\u0633\\u062a\\u200c\\u0648\\u062c\\u0648\\u06cc \\u06a9\\u0627\\u0645\\u0644\\u060c \\u062f\\u06a9\\u0645\\u0647 \\u00ab\\u062c\\u0633\\u062a\\u200c\\u0648\\u062c\\u0648 \\u062f\u0631 \\u06a9\\u0644 \\u0644\\u0627\\u06af\\u200c\\u0647\\u0627\\u00bb \\u0631\\u0627 \\u0628\\u0632\\u0646\\u06cc\\u062f.',noMatch:'\\u0645\\u0648\\u0631\\u062f\\u06cc \\u067e\\u06cc\\u062f\\u0627 \\u0646\\u0634\\u062f.',empty:'\\u0647\\u0646\\u0648\\u0632 \\u0644\\u0627\\u06af\\u06cc \\u062b\\u0628\\u062a \\u0646\\u0634\\u062f\\u0647.',loading:'\\u062f\\u0631 \\u062d\\u0627\\u0644 \\u062f\\u0631\\u06cc\\u0627\\u0641\\u062a...',searching:'\\u062f\\u0631 \\u062d\\u0627\\u0644 \\u062c\\u0633\\u062a\\u200c\\u0648\\u062c\\u0648 \\u062f\\u0631 \\u06a9\\u0644 \\u0644\\u0627\\u06af\\u200c\\u0647\\u0627: ',error:'\\u062e\\u0637\\u0627 \\u062f\\u0631 \\u062f\\u0631\\u06cc\\u0627\\u0641\\u062a \\u0644\\u0627\\u06af\\u200c\\u0647\\u0627.',changed:'\\u0644\\u0627\\u06af\\u200c\\u0647\\u0627 \\u062a\\u063a\\u06cc\\u06cc\\u0631 \\u06a9\\u0631\\u062f\\u0646\\u062f\\u061b \\u0641\\u0647\\u0631\\u0633\\u062a \\u0628\\u0647\\u200c\\u0631\\u0648\\u0632 \\u0634\\u062f.'};function fa(n){return Number(n||0).toLocaleString('fa-IR')}function fmt(t,solar){var d=new Date(Number(t)*1000);return solar?d.toLocaleString('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}):d.toISOString().slice(0,19).replace('T',' ')+' UTC'}function source(x){var names={1:'URL',2:labels.remote,3:labels.web,4:labels.startup,5:labels.physical};var n=names[Number(x.src)]||labels.unknown;return x.ip?n+' - '+x.ip:n}function display(x){if(x._display)return x._display;var src=source(x),guid=String(x.guid||'NO GUID'),utc=fmt(x.ts,false),solar=fmt(x.ts,true),d={relay:String(x.relay),state:x.state?labels.on:labels.off,stateValue:String(x.state?1:0),source:src,sourceNorm:normalizeText(src),guid:guid,guidNorm:normalizeText(guid),utc:utc,utcNorm:normalizeText(utc),solar:solar,solarNorm:normalizeText(solar)};x._display=d;return d}function buildCycles(){if(!cyclesDirty)return;cyclesDirty=false;items.forEach(function(x){x.cycleFlag='';x.cycleId=0});var ordered=items.slice().sort(function(a,b){return Number(a.id)-Number(b.id)}),open={1:null,2:null};ordered.forEach(function(x){var r=Number(x.relay);if(r!==1&&r!==2)return;if(Number(x.state)){if(open[r])open[r].cycleFlag='unclosed';x.cycleFlag='open';x.cycleId=Number(x.id);open[r]=x}else if(open[r]){var start=open[r],pairId=Number(start.id);start.cycleFlag='pairedStart';start.cycleId=pairId;x.cycleFlag='pairedEnd';x.cycleId=pairId;open[r]=null}else{x.cycleFlag=items.length<snapshot?'older':'missing'}});[1,2].forEach(function(r){if(open[r]){open[r].cycleFlag='open';open[r].cycleId=Number(open[r].id)}})}function cycleText(x){if(x.cycleFlag==='pairedStart')return labels.start+' '+labels.period+' #'+fa(x.cycleId);if(x.cycleFlag==='pairedEnd')return labels.end+' '+labels.period+' #'+fa(x.cycleId);if(x.cycleFlag==='open')return labels.start+' '+labels.period+' #'+fa(x.cycleId)+' · '+labels.stillActive;if(x.cycleFlag==='unclosed')return labels.start+' '+labels.period+' #'+fa(x.cycleId)+' · '+labels.noOff;if(x.cycleFlag==='older')return labels.olderStart;if(x.cycleFlag==='missing')return labels.missingStart;return ''}function normalizeText(v){return String(v||'').trim().toLocaleLowerCase().replace(/[\\u06f0-\\u06f9]/g,function(c){return String(c.charCodeAt(0)-0x06f0)}).replace(/[\\u0660-\\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660)})}function normalized(id){return normalizeText(document.getElementById(id).value)}function hasFilters(f){return !!(f.relay||f.state||f.source||f.guid||f.utc||f.solar)}function matches(x,f){var d=display(x);return(!f.relay||d.relay===f.relay)&&(!f.state||d.stateValue===f.state)&&d.sourceNorm.indexOf(f.source)>=0&&d.guidNorm.indexOf(f.guid)>=0&&d.utcNorm.indexOf(f.utc)>=0&&d.solarNorm.indexOf(f.solar)>=0}function render(){buildCycles();var f={relay:normalized('filterRelay'),state:normalized('filterState'),source:normalized('filterSource'),guid:normalized('filterGuid'),utc:normalized('filterUtc'),solar:normalized('filterSolar')},found=items.filter(function(x){return matches(x,f)});rows.textContent='';if(!found.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent=items.length?labels.noMatch:labels.empty;tr.appendChild(td);rows.appendChild(tr)}else{found.forEach(function(x){var d=display(x),tr=document.createElement('tr');tr.className=x.relay==1?'relay1':'relay2';var vals=[d.relay,d.state,d.source,d.guid,d.utc,d.solar];vals.forEach(function(v,i){var td=document.createElement('td');td.textContent=v;if(i===1){td.className=x.state?'on':'off';var flag=cycleText(x);if(flag){var badge=document.createElement('small');badge.className='cycleTag '+(x.cycleFlag==='pairedStart'?'start':x.cycleFlag==='pairedEnd'?'end':x.cycleFlag==='open'?'open':'missing');badge.textContent=flag;td.appendChild(document.createElement('br'));td.appendChild(badge)}}if(i===2)td.classList.add('source');if(i===3)td.classList.add('guid');if(i===4)td.classList.add('utc');if(i===5)td.classList.add('solar');tr.appendChild(td)});rows.appendChild(tr)})}status.textContent=(hasFilters(f)?labels.results:labels.loaded)+fa(found.length)+labels.of+fa(items.length)+(items.length<snapshot?' | '+labels.older:'');if(snapshot===0)status.textContent=labels.empty;pageSizeSelect.disabled=busy;searchButton.disabled=busy||snapshot===null||items.length>=snapshot;refreshButton.disabled=busy;document.getElementById('clearFilters').disabled=busy;countLabel.textContent='\\u062a\\u0639\\u062f\\u0627\\u062f \\u0644\\u0627\\u06af: '+fa(snapshot)+' \\u0627\\u0632 \\u06f2\\u06f0\\u06f0\\u06f0'}async function fetchPage(offset,limit){var requestLimit=Number(limit||PAGE_SIZE);var url='/logsdata?offset='+offset+'&limit='+requestLimit;if(snapshot!==null)url+='&snapshot='+snapshot+'&generation='+generation;var response=await fetch(url,{cache:'no-store'});if(response.status===409)return false;if(!response.ok)throw new Error('HTTP '+response.status);var data=await response.json();if(snapshot===null){snapshot=Number(data.snapshot||0);generation=Number(data.generation||0);var start=Number(data.start||0);document.getElementById('startUtc').textContent=start?fmt(start,false):'?';document.getElementById('startSolar').textContent=start?fmt(start,true):'?'}var added=data.items||[];if(added.length)cyclesDirty=true;added.forEach(function(x){items.push(x)});return added.length}async function restart(){items=[];snapshot=null;generation=null;return await fetchPage(0)}async function searchAll(){if(busy||snapshot===null)return;busy=true;pageSizeSelect.disabled=true;PAGE_SIZE=2000;pageSizeSelect.value='2000';try{var restarted=false;while(items.length<snapshot){status.textContent=labels.searching+fa(items.length)+' / '+fa(snapshot);var before=items.length;if(before)await new Promise(function(resolve){setTimeout(resolve,20)});var added=await fetchPage(items.length,Math.min(100,snapshot-items.length));if(added===false){if(restarted)throw new Error('log generation changed twice');restarted=true;await restart();continue}if(!added||items.length===before)throw new Error('no progress')}}catch(e){busy=false;render();status.textContent=labels.error;return}busy=false;render()}async function refresh(){if(busy)return;busy=true;pageSizeSelect.disabled=true;items=[];snapshot=null;generation=null;status.textContent=labels.loading;try{await fetchPage(0)}catch(e){busy=false;render();status.textContent=labels.error;return}busy=false;render()}document.getElementById('filterRelay').addEventListener('change',render);document.getElementById('filterState').addEventListener('change',render);['filterSource','filterGuid','filterUtc','filterSolar'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});document.getElementById('clearFilters').addEventListener('click',function(){['filterRelay','filterState','filterSource','filterGuid','filterUtc','filterSolar'].forEach(function(id){document.getElementById(id).value=''});render()});pageSizeSelect.addEventListener('change',function(){if(busy)return;PAGE_SIZE=Number(pageSizeSelect.value)||20;refresh()});searchButton.addEventListener('click',searchAll);refreshButton.addEventListener('click',refresh);refresh()})();</script></body></html>"));
+  client.print(F("<div class='tableWrap'><table><thead><tr><th>&#1585;&#1604;&#1607;</th><th>&#1608;&#1590;&#1593;&#1740;&#1578;</th><th>&#1605;&#1606;&#1576;&#1593;</th><th>GUID</th><th>UTC</th><th>&#1588;&#1605;&#1587;&#1740;</th></tr><tr class='filters'><th><select id='filterRelay'><option value=''>&#1607;&#1605;&#1607;</option><option value='1'>1</option><option value='2'>2</option></select></th><th><select id='filterState'><option value=''>&#1607;&#1605;&#1607;</option><option value='1'>&#1585;&#1608;&#1588;&#1606;</option><option value='0'>&#1582;&#1575;&#1605;&#1608;&#1588;</option></select></th><th><input id='filterSource' type='search' placeholder='&#1580;&#1587;&#1578;&#1580;&#1608;&#1740; &#1605;&#1606;&#1576;&#1593; / IP'></th><th><input id='filterGuid' type='search' dir='ltr' placeholder='GUID'></th><th><input id='filterUtc' type='search' dir='ltr' placeholder='YYYY-MM-DD'></th><th><input id='filterSolar' type='search' placeholder='&#1578;&#1575;&#1585;&#1740;&#1582; &#1588;&#1605;&#1587;&#1740;'></th></tr></thead><tbody id='rows'></tbody></table></div><div class='pageSize'><label for='pageSize'>&#1578;&#1593;&#1583;&#1575;&#1583; &#1604;&#1575;&#1711; &#1583;&#1585; &#1607;&#1585; &#1589;&#1601;&#1581;&#1607; <select id='pageSize' aria-label='&#1578;&#1593;&#1583;&#1575;&#1583; &#1604;&#1575;&#1711;'><option value='20' selected>20</option><option value='50'>50</option><option value='100'>100</option></select></label></div><div class='pagination'><button class='action' id='prevPage' type='button' disabled>&#1602;&#1576;&#1604;&#1740;</button><span id='pageInfo' class='pageInfo' aria-live='polite'>&#1589;&#1601;&#1581;&#1607; 1 &#1575;&#1586; 1</span><button class='action' id='nextPage' type='button' disabled>&#1576;&#1593;&#1583;&#1740;</button></div></main>"));
+  client.print(F(R"LOGPAGE(
+<script>
+(function() {
+  var pageSize = 20;
+  var pageIndex = 0;
+  var pageOffset = 0;
+  var items = [];
+  var allItems = [];
+  var snapshot = null;
+  var generation = null;
+  var allLoaded = false;
+  var busy = false;
+  var cyclesDirty = true;
+
+  var rows = document.getElementById('rows');
+  var status = document.getElementById('status');
+  var searchButton = document.getElementById('searchAll');
+  var refreshButton = document.getElementById('refresh');
+  var countLabel = document.getElementById('count');
+  var pageSizeSelect = document.getElementById('pageSize');
+  var previousButton = document.getElementById('prevPage');
+  var nextButton = document.getElementById('nextPage');
+  var pageInfo = document.getElementById('pageInfo');
+
+  var labels = {
+    on: '\u0631\u0648\u0634\u0646',
+    off: '\u062e\u0627\u0645\u0648\u0634',
+    remote: '\u062f\u06a9\u0645\u0647 \u0631\u06cc\u0645\u0648\u062a',
+    web: '\u0645\u0646\u0648\u06cc \u0648\u0628',
+    startup: '\u0631\u0648\u0634\u0646 \u0634\u062f\u0646',
+    physical: '\u0645\u0646\u0648\u06cc \u0641\u06cc\u0632\u06cc\u06a9\u06cc',
+    unknown: '\u0646\u0627\u0645\u0634\u062e\u0635',
+    start: '\u0634\u0631\u0648\u0639',
+    end: '\u067e\u0627\u06cc\u0627\u0646',
+    period: '\u062f\u0648\u0631\u0647',
+    stillActive: '\u0641\u0639\u0627\u0644 \u0645\u0627\u0646\u062f\u0647',
+    noOff: '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644\u200c\u0633\u0627\u0632\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647',
+    olderStart: '\u0634\u0631\u0648\u0639 \u062f\u0631 \u0644\u0627\u06af\u200c\u0647\u0627\u06cc \u0642\u062f\u06cc\u0645\u200c\u062a\u0631',
+    missingStart: '\u0634\u0631\u0648\u0639 \u062b\u0628\u062a \u0646\u0634\u062f\u0647',
+    boundary: '\u0628\u062e\u0634\u06cc \u0627\u0632 \u062f\u0648\u0631\u0647 \u062f\u0631 \u0635\u0641\u062d\u0647\u200c\u0627\u06cc \u062f\u06cc\u06af\u0631 \u0627\u0633\u062a',
+    loaded: '\u0646\u0645\u0627\u06cc\u0634 \u0644\u0627\u06af\u200c\u0647\u0627: ',
+    results: '\u0646\u062a\u0627\u06cc\u062c \u0645\u0637\u0627\u0628\u0642: ',
+    of: ' \u0627\u0632 ',
+    range: '\u0646\u0645\u0627\u06cc\u0634 \u0631\u06a9\u0648\u0631\u062f\u0647\u0627\u06cc ',
+    pageResults: ' \u0645\u0648\u0631\u062f \u0645\u0637\u0627\u0628\u0642 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647',
+    empty: '\u0647\u0646\u0648\u0632 \u0644\u0627\u06af\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647.',
+    loading: '\u062f\u0631 \u062d\u0627\u0644 \u062f\u0631\u06cc\u0627\u0641\u062a...',
+    searching: '\u062f\u0631 \u062d\u0627\u0644 \u062c\u0633\u062a\u200c\u0648\u062c\u0648 \u062f\u0631 \u06a9\u0644 \u0644\u0627\u06af\u200c\u0647\u0627: ',
+    error: '\u062e\u0637\u0627 \u062f\u0631 \u062f\u0631\u06cc\u0627\u0641\u062a \u0644\u0627\u06af\u200c\u0647\u0627.',
+    changed: '\u0644\u0627\u06af\u200c\u0647\u0627 \u062a\u063a\u06cc\u06cc\u0631 \u06a9\u0631\u062f\u0646\u062f\u061b \u0641\u0647\u0631\u0633\u062a \u0628\u0647\u200c\u0631\u0648\u0632 \u0634\u062f.'
+  };
+
+  function fa(value) {
+    return Number(value || 0).toLocaleString('fa-IR');
+  }
+
+  function fmt(timestamp, solar) {
+    var date = new Date(Number(timestamp) * 1000);
+    return solar
+      ? date.toLocaleString('fa-IR-u-ca-persian', {timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'})
+      : date.toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+  }
+
+  function source(record) {
+    var names = {1: 'URL', 2: labels.remote, 3: labels.web, 4: labels.startup, 5: labels.physical};
+    var name = names[Number(record.src)] || labels.unknown;
+    return record.ip ? name + ' - ' + record.ip : name;
+  }
+
+  function normalizeText(value) {
+    return String(value || '').trim().toLocaleLowerCase()
+      .replace(/[\u06f0-\u06f9]/g, function(character) { return String(character.charCodeAt(0) - 0x06f0); })
+      .replace(/[\u0660-\u0669]/g, function(character) { return String(character.charCodeAt(0) - 0x0660); });
+  }
+
+  function display(record) {
+    if (record._display) return record._display;
+    var sourceText = source(record);
+    var guidText = String(record.guid || 'NO GUID');
+    var utcText = fmt(record.ts, false);
+    var solarText = fmt(record.ts, true);
+    record._display = {
+      relay: String(record.relay),
+      state: record.state ? labels.on : labels.off,
+      stateValue: String(record.state ? 1 : 0),
+      source: sourceText,
+      sourceNorm: normalizeText(sourceText),
+      guid: guidText,
+      guidNorm: normalizeText(guidText),
+      utc: utcText,
+      utcNorm: normalizeText(utcText),
+      solar: solarText,
+      solarNorm: normalizeText(solarText)
+    };
+    return record._display;
+  }
+
+  function buildCycles(data, complete) {
+    if (!cyclesDirty) return;
+    cyclesDirty = false;
+    data.forEach(function(record) {
+      record.cycleFlag = '';
+      record.cycleId = 0;
+    });
+
+    var ordered = data.slice().sort(function(a, b) { return Number(a.id) - Number(b.id); });
+    var open = {1: null, 2: null};
+    var hasOlderRecords = !complete && pageOffset + data.length < snapshot;
+
+    ordered.forEach(function(record) {
+      var relay = Number(record.relay);
+      if (relay !== 1 && relay !== 2) return;
+      if (Number(record.state)) {
+        if (open[relay]) open[relay].cycleFlag = 'unclosed';
+        record.cycleFlag = 'open';
+        record.cycleId = Number(record.id);
+        open[relay] = record;
+      } else if (open[relay]) {
+        var start = open[relay];
+        var pairId = Number(start.id);
+        start.cycleFlag = 'pairedStart';
+        start.cycleId = pairId;
+        record.cycleFlag = 'pairedEnd';
+        record.cycleId = pairId;
+        open[relay] = null;
+      } else {
+        record.cycleFlag = hasOlderRecords ? 'older' : 'missing';
+      }
+    });
+
+    [1, 2].forEach(function(relay) {
+      if (!open[relay]) return;
+      open[relay].cycleFlag = complete || pageOffset === 0 ? 'open' : 'boundary';
+      open[relay].cycleId = Number(open[relay].id);
+    });
+  }
+
+  function cycleText(record) {
+    if (record.cycleFlag === 'pairedStart') return labels.start + ' ' + labels.period + ' #' + fa(record.cycleId);
+    if (record.cycleFlag === 'pairedEnd') return labels.end + ' ' + labels.period + ' #' + fa(record.cycleId);
+    if (record.cycleFlag === 'open') return labels.start + ' ' + labels.period + ' #' + fa(record.cycleId) + ' · ' + labels.stillActive;
+    if (record.cycleFlag === 'unclosed') return labels.start + ' ' + labels.period + ' #' + fa(record.cycleId) + ' · ' + labels.noOff;
+    if (record.cycleFlag === 'older') return labels.olderStart;
+    if (record.cycleFlag === 'missing') return labels.missingStart;
+    if (record.cycleFlag === 'boundary') return labels.boundary;
+    return '';
+  }
+
+  function filterValues() {
+    return {
+      relay: normalizeText(document.getElementById('filterRelay').value),
+      state: normalizeText(document.getElementById('filterState').value),
+      source: normalizeText(document.getElementById('filterSource').value),
+      guid: normalizeText(document.getElementById('filterGuid').value),
+      utc: normalizeText(document.getElementById('filterUtc').value),
+      solar: normalizeText(document.getElementById('filterSolar').value)
+    };
+  }
+
+  function hasFilters(filters) {
+    return !!(filters.relay || filters.state || filters.source || filters.guid || filters.utc || filters.solar);
+  }
+
+  function matches(record, filters) {
+    var value = display(record);
+    return (!filters.relay || value.relay === filters.relay) &&
+      (!filters.state || value.stateValue === filters.state) &&
+      value.sourceNorm.indexOf(filters.source) >= 0 &&
+      value.guidNorm.indexOf(filters.guid) >= 0 &&
+      value.utcNorm.indexOf(filters.utc) >= 0 &&
+      value.solarNorm.indexOf(filters.solar) >= 0;
+  }
+
+  function render() {
+    var data = allLoaded ? allItems : items;
+    buildCycles(data, allLoaded || (!pageOffset && data.length >= snapshot));
+
+    var filters = filterValues();
+    var filtered = data.filter(function(record) { return matches(record, filters); });
+    var totalForPages = allLoaded && hasFilters(filters) ? filtered.length : Number(snapshot || 0);
+    var totalPages = totalForPages ? Math.ceil(totalForPages / pageSize) : 0;
+    if (!totalPages) pageIndex = 0;
+    else if (pageIndex >= totalPages) pageIndex = totalPages - 1;
+
+    var visible = allLoaded
+      ? filtered.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize)
+      : filtered;
+
+    rows.textContent = '';
+    if (!visible.length) {
+      var emptyRow = document.createElement('tr');
+      var emptyCell = document.createElement('td');
+      emptyCell.colSpan = 6;
+      emptyCell.className = 'empty';
+      emptyCell.textContent = data.length ? '\u0645\u0648\u0631\u062f\u06cc \u067e\u06cc\u062f\u0627 \u0646\u0634\u062f.' : labels.empty;
+      emptyRow.appendChild(emptyCell);
+      rows.appendChild(emptyRow);
+    } else {
+      visible.forEach(function(record) {
+        var value = display(record);
+        var row = document.createElement('tr');
+        row.className = record.relay == 1 ? 'relay1' : 'relay2';
+        [value.relay, value.state, value.source, value.guid, value.utc, value.solar].forEach(function(text, column) {
+          var cell = document.createElement('td');
+          cell.textContent = text;
+          if (column === 1) {
+            cell.className = record.state ? 'on' : 'off';
+            var badgeText = cycleText(record);
+            if (badgeText) {
+              var badge = document.createElement('small');
+              badge.className = 'cycleTag ' + (record.cycleFlag === 'pairedStart' ? 'start' : record.cycleFlag === 'pairedEnd' ? 'end' : record.cycleFlag === 'open' ? 'open' : 'missing');
+              badge.textContent = badgeText;
+              cell.appendChild(document.createElement('br'));
+              cell.appendChild(badge);
+            }
+          }
+          if (column === 2) cell.classList.add('source');
+          if (column === 3) cell.classList.add('guid');
+          if (column === 4) cell.classList.add('utc');
+          if (column === 5) cell.classList.add('solar');
+          row.appendChild(cell);
+        });
+        rows.appendChild(row);
+      });
+    }
+
+    if (!snapshot) {
+      status.textContent = labels.empty;
+    } else if (allLoaded) {
+      status.textContent = hasFilters(filters)
+        ? labels.results + fa(filtered.length) + labels.of + fa(snapshot)
+        : labels.loaded + fa(snapshot);
+    } else {
+      var first = items.length ? pageOffset + 1 : 0;
+      var last = pageOffset + items.length;
+      status.textContent = labels.range + fa(first) + ' - ' + fa(last) + labels.of + fa(snapshot);
+      if (hasFilters(filters)) status.textContent += ' | ' + fa(visible.length) + labels.pageResults;
+    }
+
+    pageInfo.textContent = '\u0635\u0641\u062d\u0647 ' + fa(totalPages ? pageIndex + 1 : 0) + labels.of + fa(totalPages);
+    countLabel.textContent = '\u062a\u0639\u062f\u0627\u062f \u0644\u0627\u06af: ' + fa(snapshot) + ' \u0627\u0632 \u06f2\u06f0\u06f0\u06f0';
+    pageSizeSelect.disabled = busy;
+    previousButton.disabled = busy || !totalPages || pageIndex <= 0;
+    nextButton.disabled = busy || !totalPages || pageIndex >= totalPages - 1;
+    searchButton.disabled = busy || snapshot === null || !snapshot || allLoaded;
+    refreshButton.disabled = busy;
+    document.getElementById('clearFilters').disabled = busy;
+  }
+
+  async function requestLogs(offset, limit) {
+    var url = '/logsdata?offset=' + offset + '&limit=' + limit;
+    if (snapshot !== null) url += '&snapshot=' + snapshot + '&generation=' + generation;
+    var response = await fetch(url, {cache: 'no-store'});
+    if (response.status === 409) return null;
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    var data = await response.json();
+    if (snapshot === null) {
+      snapshot = Number(data.snapshot || 0);
+      generation = Number(data.generation || 0);
+      var startedAt = Number(data.start || 0);
+      document.getElementById('startUtc').textContent = startedAt ? fmt(startedAt, false) : '?';
+      document.getElementById('startSolar').textContent = startedAt ? fmt(startedAt, true) : '?';
+    }
+    return data.items || [];
+  }
+
+  async function refresh() {
+    if (busy) return;
+    busy = true;
+    pageIndex = 0;
+    pageOffset = 0;
+    items = [];
+    allItems = [];
+    allLoaded = false;
+    snapshot = null;
+    generation = null;
+    cyclesDirty = true;
+    status.textContent = labels.loading;
+    render();
+    try {
+      items = await requestLogs(0, pageSize) || [];
+    } catch (error) {
+      busy = false;
+      render();
+      status.textContent = labels.error;
+      return;
+    }
+    busy = false;
+    render();
+  }
+
+  async function loadPage(index) {
+    if (busy || snapshot === null) return;
+    var totalPages = Math.ceil(snapshot / pageSize);
+    if (!totalPages) return;
+    index = Math.max(0, Math.min(index, totalPages - 1));
+    if (allLoaded) {
+      pageIndex = index;
+      render();
+      return;
+    }
+
+    busy = true;
+    pageIndex = index;
+    render();
+    var requestedOffset = index * pageSize;
+    try {
+      var page = await requestLogs(requestedOffset, pageSize);
+      if (page === null) {
+        busy = false;
+        await refresh();
+        status.textContent = labels.changed;
+        return;
+      }
+      items = page;
+      pageOffset = requestedOffset;
+      cyclesDirty = true;
+    } catch (error) {
+      busy = false;
+      render();
+      status.textContent = labels.error;
+      return;
+    }
+    busy = false;
+    render();
+  }
+
+  async function searchAll() {
+    if (busy || snapshot === null || !snapshot || allLoaded) return;
+    busy = true;
+    render();
+    var restarted = false;
+    var gathered = [];
+
+    try {
+      while (true) {
+        var target = snapshot;
+        var offset = 0;
+        gathered = [];
+        var resetNeeded = false;
+        while (offset < target) {
+          status.textContent = labels.searching + fa(offset) + ' / ' + fa(target);
+          var chunk = await requestLogs(offset, Math.min(100, target - offset));
+          if (chunk === null) {
+            resetNeeded = true;
+            break;
+          }
+          if (!chunk.length) throw new Error('No log progress');
+          gathered = gathered.concat(chunk);
+          offset += chunk.length;
+          if (offset < target) await new Promise(function(resolve) { setTimeout(resolve, 20); });
+        }
+        if (!resetNeeded) break;
+        if (restarted) throw new Error('Log generation changed twice');
+        restarted = true;
+        snapshot = null;
+        generation = null;
+        items = [];
+        allItems = [];
+        pageIndex = 0;
+        pageOffset = 0;
+        cyclesDirty = true;
+        items = await requestLogs(0, pageSize) || [];
+      }
+      allItems = gathered;
+      allLoaded = true;
+      pageIndex = 0;
+      pageOffset = 0;
+      cyclesDirty = true;
+    } catch (error) {
+      busy = false;
+      render();
+      status.textContent = labels.error;
+      return;
+    }
+
+    busy = false;
+    render();
+  }
+
+  function handleFilterChange() {
+    if (allLoaded) pageIndex = 0;
+    render();
+  }
+
+  document.getElementById('filterRelay').addEventListener('change', handleFilterChange);
+  document.getElementById('filterState').addEventListener('change', handleFilterChange);
+  ['filterSource', 'filterGuid', 'filterUtc', 'filterSolar'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', handleFilterChange);
+  });
+  document.getElementById('clearFilters').addEventListener('click', function() {
+    ['filterRelay', 'filterState', 'filterSource', 'filterGuid', 'filterUtc', 'filterSolar'].forEach(function(id) {
+      document.getElementById(id).value = '';
+    });
+    pageIndex = 0;
+    render();
+  });
+  pageSizeSelect.addEventListener('change', function() {
+    if (busy) return;
+    var nextSize = Number(pageSizeSelect.value);
+    if (nextSize !== 20 && nextSize !== 50 && nextSize !== 100) nextSize = 20;
+    pageSize = nextSize;
+    pageIndex = 0;
+    pageOffset = 0;
+    if (allLoaded) render();
+    else refresh();
+  });
+  previousButton.addEventListener('click', function() { loadPage(pageIndex - 1); });
+  nextButton.addEventListener('click', function() { loadPage(pageIndex + 1); });
+  searchButton.addEventListener('click', searchAll);
+  refreshButton.addEventListener('click', refresh);
+  refresh();
+})();
+</script></body></html>
+)LOGPAGE"));
 }
 
 void renderWebAsset(uint8_t page, Print &client) {
